@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tu Organiza">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a2744">
+<title>Tu Organiza – Seu Controle Financeiro</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KICA8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMWEyNzQ0Ii8+CiAgPHRleHQgeD0iOTAiIHk9IjcyIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0icmdiYSgyMjgsMjAxLDEyNiwwLjg1KSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjQiIGZvbnQtd2VpZ2h0PSI3MDAiPlRVPC90ZXh0PgogIDx0ZXh0IHg9IjkwIiB5PSIxMjUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ2IiBmaWxsPSIjYzlhODRjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtd2VpZ2h0PSI3MDAiPkY8L3RleHQ+Cjwvc3ZnPg==">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KICA8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMWEyNzQ0Ii8+CiAgPHRleHQgeD0iOTAiIHk9IjcyIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0icmdiYSgyMjgsMjAxLDEyNiwwLjg1KSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjQiIGZvbnQtd2VpZ2h0PSI3MDAiPlRVPC90ZXh0PgogIDx0ZXh0IHg9IjkwIiB5PSIxMjUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ2IiBmaWxsPSIjYzlhODRjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtd2VpZ2h0PSI3MDAiPkY8L3RleHQ+Cjwvc3ZnPg==">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1a2744; --navy2:#243058; --navy3:#0f1a30;
+  --gold:#c9a84c; --gold-light:#e4c97e; --gold-dark:#8a6820; --gold-pale:#f7eed8;
+  --cream:#faf6ee; --cream2:#f2ead8;
+  --text:#1a2744; --text-soft:#4a5878; --text-muted:#8a96b0;
+  --green:#2d7a4a; --green-light:#e8f5ee; --green-bright:#6fdc9a;
+  --red:#a83240; --red-light:#faeaec; --red-bright:#f09090;
+  --radius:20px; --radius-sm:12px;
+  --shadow:0 8px 40px rgba(26,39,68,0.13); --shadow-card:0 4px 20px rgba(26,39,68,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+input,textarea,select{font-size:16px!important;-webkit-appearance:none;appearance:none;border-radius:0;}
+@supports (-webkit-touch-callout: none){input,textarea{font-size:16px!important;}}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden;min-height:100vh;}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#1a2744,#243058,#0f1a30);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 1.4s ease,visibility 1.4s ease,transform 1.6s cubic-bezier(0.4,0,0.15,1);overflow:hidden;}
+#splash.hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-100%);}
+#splash-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.spl{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.spl-icon{animation:pIn 0.7s ease both;filter:drop-shadow(0 4px 18px rgba(201,168,76,0.4));}
+.spl-top{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,7vw,42px);font-weight:700;letter-spacing:10px;text-transform:uppercase;color:rgba(228,201,126,0.7);animation:pIn 0.7s .15s ease both;}
+.spl-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(60px,15vw,100px);font-weight:600;font-style:italic;letter-spacing:6px;line-height:.9;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 4px 16px rgba(201,168,76,0.4));animation:pIn 0.7s .25s ease both;}
+.spl-div{display:flex;align-items:center;gap:12px;animation:pIn 0.7s .4s ease both;}
+.spl-line{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+.spl-line:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
+.spl-by{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,3.5vw,18px);font-style:italic;color:rgba(228,201,126,0.6);letter-spacing:2px;animation:pIn 0.7s .5s ease both;}
+.spl-bar{width:140px;height:2px;background:rgba(201,168,76,0.2);border-radius:10px;overflow:hidden;animation:pIn 0.7s .6s ease both;}
+.spl-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));animation:fillB 1.5s .3s ease forwards;width:0;}
+@keyframes fillB{from{width:0}to{width:100%}}
+@keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fltY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pglow{0%,100%{box-shadow:0 6px 24px rgba(201,168,76,0.35)}50%{box-shadow:0 8px 32px rgba(201,168,76,0.55),0 0 0 6px rgba(201,168,76,0.08)}}
+
+#sparkle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;}
+
+/* ── HERO ── */
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 80px;background:linear-gradient(160deg,#1a2744,#243058 40%,#1a2f50 70%,#0f1a30);overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 30%,rgba(201,168,76,0.12),transparent 60%);}
+.hero-orn{display:flex;align-items:center;gap:18px;margin-bottom:28px;animation:fltY 5s ease-in-out infinite;position:relative;z-index:1;}
+.hero-eye{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:rgba(228,201,126,0.7);font-weight:600;margin-bottom:16px;position:relative;z-index:1;display:flex;align-items:center;gap:12px;justify-content:center;}
+.hero-eye::before,.hero-eye::after{content:'';width:30px;height:1px;background:rgba(201,168,76,0.4);}
+.htitle{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;}
+.htop{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,9vw,70px);font-weight:700;letter-spacing:10px;text-transform:uppercase;color:rgba(255,255,255,0.9);}
+.hmain{font-family:'Cormorant Garamond',serif;font-size:clamp(80px,18vw,144px);font-weight:600;font-style:italic;letter-spacing:6px;line-height:.88;background:linear-gradient(135deg,var(--gold-dark),var(--gold) 45%,var(--gold-light) 80%,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 3px 12px rgba(201,168,76,0.4));}
+.hdiv{display:flex;align-items:center;gap:14px;margin:24px 0;position:relative;z-index:1;}
+.hdiv-line{width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.6));}
+.hdiv-line:last-child{background:linear-gradient(90deg,rgba(201,168,76,0.6),transparent);}
+.hsub{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,4vw,26px);font-style:italic;color:rgba(228,201,126,0.7);line-height:1.7;margin-bottom:8px;position:relative;z-index:1;}
+.hby{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,3vw,19px);font-style:italic;color:rgba(228,201,126,0.45);letter-spacing:3px;margin-bottom:32px;position:relative;z-index:1;}
+.hbadge{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));color:white;padding:13px 36px;border-radius:50px;font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:600;animation:pglow 3s ease-in-out infinite;position:relative;z-index:1;}
+
+/* ── MAIN WRAP ── */
+.wrap{position:relative;z-index:2;background:var(--cream);}
+
+/* ── DATE BAR ── */
+.datebar{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:22px 20px;position:relative;}
+.datebar-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.datebar-left{display:flex;align-items:center;gap:14px;}
+.datebar-label{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:rgba(228,201,126,0.8);}
+.date-trigger{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(201,168,76,0.4);border-radius:50px;padding:10px 20px;cursor:pointer;transition:all 0.3s;-webkit-tap-highlight-color:transparent;}
+.date-trigger:hover{border-color:var(--gold);background:rgba(255,255,255,0.13);}
+.date-trigger-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--gold-light);letter-spacing:1px;}
+.date-trigger-icon{font-size:16px;}
+.datebar-stats{display:flex;gap:20px;flex-wrap:wrap;}
+.dstat{text-align:center;}
+.dstat-val{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1;}
+.dstat-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+
+/* ── POPUP CALENDAR ── */
+.cal-overlay{position:fixed;inset:0;z-index:8000;background:rgba(10,18,40,0.7);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:80px 16px 16px;}
+.cal-overlay.show{display:flex;}
+.cal-popup{background:white;border-radius:var(--radius);padding:24px;width:100%;max-width:380px;box-shadow:0 24px 80px rgba(26,39,68,0.4);border:1.5px solid rgba(201,168,76,0.2);position:relative;animation:popUp 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popUp{from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cal-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(26,39,68,0.08);border:none;cursor:pointer;font-size:14px;color:var(--text-soft);display:flex;align-items:center;justify-content:center;}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.cal-nav-btn{background:none;border:1.5px solid rgba(26,39,68,0.15);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;color:var(--text-soft);display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.cal-nav-btn:hover{background:var(--gold-pale);border-color:var(--gold);color:var(--gold-dark);}
+.cal-month-lbl{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text);}
+.cal-wds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px;}
+.cal-wd{text-align:center;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);padding:3px 0;font-weight:700;}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.cal-day{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--text);cursor:pointer;position:relative;transition:all 0.2s;border:1.5px solid transparent;}
+.cal-day:hover{background:var(--gold-pale);border-color:rgba(201,168,76,0.3);}
+.cal-day.empty{pointer-events:none;}
+.cal-day.today{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;}
+.cal-day.has-data{border-color:var(--gold);}
+.cal-day.has-data::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);}
+.cal-day.selected{background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));color:white;}
+.cal-day.selected.has-data::after{background:white;}
+.cal-legend{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;color:var(--text-muted);}
+.cal-legend-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+
+/* ── PAINEL DO DIA ── */
+.day-panel{max-width:860px;margin:0 auto;padding:20px 16px;}
+.day-panel-header{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.day-panel-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:white;}
+.day-panel-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(228,201,126,0.7);margin-top:2px;}
+.day-panel-chips{display:flex;gap:10px;flex-wrap:wrap;}
+.day-chip{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;padding:6px 16px;border-radius:50px;border:1px solid rgba(255,255,255,0.15);color:white;}
+.day-chip.green{color:var(--green-bright);}
+.day-chip.red{color:var(--red-bright);}
+.day-chip.gold{color:var(--gold-light);}
+
+/* ── CARDS DE INPUT ── */
+.input-card{background:white;border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow-card);overflow:hidden;border:1.5px solid rgba(26,39,68,0.07);}
+.ic-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;user-select:none;background:linear-gradient(135deg,#f8faff,#f2f6ff);transition:background 0.3s;}
+.ic-header:hover{background:linear-gradient(135deg,#eef2ff,#e8f0ff);}
+.ic-header-left{display:flex;align-items:center;gap:10px;}
+.ic-icon{font-size:20px;}
+.ic-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:2px;}
+.ic-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--text);}
+.ic-total{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;}
+.ic-total.g{color:var(--green);}
+.ic-total.r{color:var(--red);}
+.ic-total.gold{color:var(--gold-dark);}
+.ic-arrow{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;color:white;font-size:10px;transition:transform 0.35s;flex-shrink:0;}
+.input-card.open .ic-arrow{transform:rotate(180deg);}
+.ic-body{max-height:0;overflow:hidden;transition:max-height 0.45s cubic-bezier(0.4,0,0.2,1);}
+.input-card.open .ic-body{max-height:1200px;}
+.ic-content{padding:6px 20px 18px;}
+
+/* Items */
+.fi-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(26,39,68,0.05);}
+.fi-row:last-child{border-bottom:none;}
+.fi-lbl{flex:1;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text);}
+.fi-curr{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text-soft);}
+.fi-inp{background:rgba(26,39,68,0.04);border:1.5px solid rgba(26,39,68,0.1);border-radius:50px;padding:7px 14px;text-align:right;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text);font-weight:600;width:120px;outline:none;transition:border-color 0.3s;-webkit-appearance:none;-webkit-text-size-adjust:100%;touch-action:manipulation;}
+.fi-inp:focus{border-color:var(--gold);background:rgba(201,168,76,0.04);}
+.fi-inp::placeholder{color:rgba(26,39,68,0.2);font-size:14px;}
+
+/* Obs */
+.day-obs-card{background:white;border-radius:var(--radius);margin-bottom:12px;padding:18px 20px;box-shadow:var(--shadow-card);border:1.5px solid rgba(26,39,68,0.07);}
+.obs-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);font-weight:700;margin-bottom:8px;display:block;}
+.obs-ta{width:100%;min-height:72px;padding:12px 14px;border:1.5px solid rgba(26,39,68,0.1);border-radius:var(--radius-sm);background:#f8faff;font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--text);line-height:1.65;resize:vertical;outline:none;transition:border-color 0.3s;-webkit-text-size-adjust:100%;touch-action:manipulation;}
+.obs-ta:focus{border-color:var(--gold);}
+.obs-ta::placeholder{color:rgba(26,39,68,0.25);}
+
+/* Save day btn */
+.save-day-wrap{text-align:center;padding:4px 0 20px;}
+.save-day-btn{display:inline-flex;align-items:center;gap:12px;padding:15px 48px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));color:white;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;border-radius:50px;box-shadow:0 8px 28px rgba(201,168,76,0.4);transition:transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;}
+.save-day-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);opacity:0;transition:opacity 0.3s;}
+.save-day-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(201,168,76,0.5);}
+.save-day-btn:hover::before{opacity:1;}
+
+/* Empty state */
+.empty-day{text-align:center;padding:40px 20px;font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--text-muted);}
+
+/* ── RESUMO SECTION ── */
+.resumo-wrap{background:linear-gradient(160deg,var(--cream),var(--cream2));padding:48px 16px;position:relative;z-index:2;}
+.resumo-inner{max-width:860px;margin:0 auto;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,40px);font-weight:400;text-align:center;color:var(--text);margin-bottom:8px;letter-spacing:2px;}
+.sec-title em{color:var(--gold-dark);font-style:italic;font-size:120%;}
+.gold-dots{text-align:center;color:var(--gold);font-size:10px;letter-spacing:8px;margin-bottom:28px;}
+
+/* tabs */
+.rtabs{display:flex;gap:8px;margin-bottom:20px;justify-content:center;flex-wrap:wrap;}
+.rtab{padding:10px 24px;border-radius:50px;border:1.5px solid rgba(26,39,68,0.15);background:white;font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--text-soft);cursor:pointer;transition:all 0.25s;}
+.rtab.active{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-light);border-color:var(--navy);}
+
+/* summary card */
+.sum-card{background:linear-gradient(145deg,var(--navy),var(--navy2));border-radius:var(--radius);border:1.5px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;margin-bottom:16px;}
+.sum-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(201,168,76,0.08),transparent);}
+.sum-head{padding:18px 22px 14px;border-bottom:1px solid rgba(255,255,255,0.06);position:relative;display:flex;align-items:center;justify-content:space-between;}
+.sum-head-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:white;}
+.sum-head-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(228,201,126,0.6);margin-top:2px;}
+.sum-body{padding:14px 22px 20px;position:relative;}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.sum-row:last-child{border-bottom:none;}
+.sum-row-lbl{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(255,255,255,0.65);}
+.sum-row-val{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;}
+.sum-row-val.g{color:var(--green-bright);}
+.sum-row-val.r{color:var(--red-bright);}
+.sum-row-val.gold{color:var(--gold-light);}
+.sum-row-val.w{color:white;}
+.sum-div{height:1px;background:rgba(201,168,76,0.2);margin:6px 0;}
+
+/* meta bar in summary */
+.sum-meta-bar-wrap{padding:0 22px 18px;position:relative;}
+.sum-meta-labels{display:flex;justify-content:space-between;margin-bottom:6px;}
+.sum-meta-lbl{font-size:11px;color:rgba(255,255,255,0.5);}
+.sum-meta-pct{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold-light);font-weight:600;}
+.sum-meta-bar{height:10px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;}
+.sum-meta-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));border-radius:10px;transition:width 0.7s ease;}
+
+/* daily breakdown */
+.breakdown-card{background:white;border-radius:var(--radius);border:1.5px solid rgba(26,39,68,0.08);box-shadow:var(--shadow-card);overflow:hidden;}
+.bk-head{padding:16px 20px;background:linear-gradient(135deg,#f8faff,#f2f6ff);border-bottom:1px solid rgba(26,39,68,0.06);}
+.bk-head-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--text);}
+.bk-row{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;border-bottom:1px solid rgba(26,39,68,0.05);cursor:pointer;transition:background 0.2s;}
+.bk-row:last-child{border-bottom:none;}
+.bk-row:hover{background:rgba(201,168,76,0.04);}
+.bk-date{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text);}
+.bk-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.bk-chip{font-size:11px;padding:3px 10px;border-radius:50px;font-weight:600;}
+.bk-chip.g{background:var(--green-light);color:var(--green);}
+.bk-chip.r{background:var(--red-light);color:var(--red);}
+.bk-chip.gold{background:var(--gold-pale);color:var(--gold-dark);}
+.bk-empty{text-align:center;padding:32px 20px;font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--text-muted);}
+
+/* META CONFIG */
+.meta-config{background:white;border-radius:var(--radius);border:1.5px solid rgba(26,39,68,0.08);box-shadow:var(--shadow-card);padding:20px 22px;margin-bottom:16px;}
+.mc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.mc-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);font-weight:700;margin-bottom:4px;}
+.mc-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--text);}
+.mc-inp-wrap{display:flex;align-items:center;gap:8px;}
+.mc-curr{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-dark);}
+.mc-inp{background:var(--gold-pale);border:1.5px solid rgba(201,168,76,0.4);border-radius:50px;padding:10px 18px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--gold-dark);width:150px;outline:none;transition:border-color 0.3s;-webkit-appearance:none;touch-action:manipulation;}
+.mc-inp:focus{border-color:var(--gold);}
+.mc-inp::placeholder{color:rgba(138,104,32,0.3);}
+
+/* BANNER UNIVERSO DIGITAL */
+.universo-section{position:relative;z-index:2;padding:56px 20px;background:linear-gradient(160deg,#1a2744,#243058,#1a2744);}
+.universo-banner{
+  margin:0 auto;max-width:680px;
+  background:linear-gradient(145deg,#243058 0%,#1e2e52 60%,#1a2744 100%);
+  border:1.5px solid rgba(201,168,76,0.40);
+  border-radius:20px;padding:40px 32px 36px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,0.30),0 2px 12px rgba(201,168,76,0.15);
+}
+.universo-banner::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,rgba(201,168,76,0.10),transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(201,168,76,0.06),transparent);
+  pointer-events:none;
+}
+.universo-banner-star{font-size:26px;display:block;margin-bottom:12px;position:relative;}
+.universo-banner-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,5vw,36px);font-weight:600;
+  color:rgba(255,255,255,0.92);letter-spacing:2px;margin-bottom:6px;position:relative;
+}
+.universo-banner-title em{color:var(--gold-light);font-style:italic;font-size:115%;}
+.universo-banner-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-style:italic;
+  color:rgba(228,201,126,0.60);margin-bottom:28px;position:relative;
+}
+.universo-banner-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));
+  color:white;text-decoration:none;padding:15px 40px;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;font-weight:700;
+  box-shadow:0 6px 24px rgba(201,168,76,0.35);
+  transition:transform 0.3s,box-shadow 0.3s;position:relative;
+}
+.universo-banner-btn:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(201,168,76,0.55);}
+.universo-banner-btn-icon{font-size:16px;}
+
+/* FOOTER */
+footer{position:relative;z-index:2;padding:28px 20px;text-align:center;background:var(--navy3);color:rgba(255,255,255,0.35);font-size:11px;letter-spacing:4px;text-transform:uppercase;}
+footer span{color:var(--gold-light);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+/* TOAST */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-light);padding:14px 32px;border-radius:50px;font-family:'Nunito',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;box-shadow:0 8px 32px rgba(26,39,68,0.4);z-index:10000;border:1px solid rgba(201,168,76,0.3);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s;opacity:0;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <canvas id="splash-canvas"></canvas>
+  <div class="spl">
+    <div class="spl-icon">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8a6820"/><stop offset="100%" stop-color="#e4c97e"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="29" stroke="url(#eg)" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M18 32L24 25L32 35L40 22L46 32" stroke="url(#eg)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="3" fill="url(#eg)" opacity="0.8"/>
+      </svg>
+    </div>
+    <div class="spl-top">Tu Organiza</div>
+    <div class="spl-logo">Finanças</div>
+    <div class="spl-div"><div class="spl-line"></div><svg width="8" height="8" viewBox="0 0 8 8"><path d="M4 0L5 3L8 4L5 5L4 8L3 5L0 4L3 3Z" fill="#c9a84c" opacity="0.7"/></svg><div class="spl-line"></div></div>
+    <div class="spl-by">seu controle financeiro · por Angela Moraes</div>
+    <div class="spl-bar"><div class="spl-fill"></div></div>
+  </div>
+</div>
+
+<canvas id="sparkle-canvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orn reveal">
+    <svg width="70" height="32" viewBox="0 0 70 32" fill="none"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8a6820"/><stop offset="100%" stop-color="#e4c97e"/></linearGradient></defs><path d="M4 28 C16 20 32 12 58 8" stroke="url(#hlg)" stroke-width="1.2" stroke-linecap="round"/><circle cx="58" cy="8" r="2" fill="#c9a84c" opacity="0.7"/></svg>
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><defs><linearGradient id="hlg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8a6820"/><stop offset="100%" stop-color="#e4c97e"/></linearGradient></defs><path d="M13 0L14.6 10.2L24 13L14.6 15.8L13 26L11.4 15.8L2 13L11.4 10.2Z" fill="url(#hlg2)" opacity="0.85"/></svg>
+    <svg width="70" height="32" viewBox="0 0 70 32" fill="none" style="transform:scaleX(-1)"><defs><linearGradient id="hlg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8a6820"/><stop offset="100%" stop-color="#e4c97e"/></linearGradient></defs><path d="M4 28 C16 20 32 12 58 8" stroke="url(#hlg3)" stroke-width="1.2" stroke-linecap="round"/><circle cx="58" cy="8" r="2" fill="#c9a84c" opacity="0.7"/></svg>
+  </div>
+  <div class="hero-eye reveal">controle financeiro diário</div>
+  <div class="htitle reveal rd1"><span class="htop">Tu Organiza</span><span class="hmain">Finanças</span></div>
+  <div class="hdiv reveal rd2"><div class="hdiv-line"></div><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0L7.2 4.5L12 6L7.2 7.5L6 12L4.8 7.5L0 6L4.8 4.5Z" fill="rgba(201,168,76,0.7)"/></svg><div class="hdiv-line"></div></div>
+  <p class="hsub reveal rd3">Seu controle financeiro</p>
+  <p class="hby reveal rd3">por Angela Moraes</p>
+  <div class="hbadge reveal">✦ &nbsp; organize · controle &nbsp; ✦</div>
+</section>
+
+<!-- POPUP CALENDAR -->
+<div class="cal-overlay" id="calOverlay" onclick="closeCalIfOverlay(event)">
+  <div class="cal-popup">
+    <button class="cal-close" onclick="closeCal()">✕</button>
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+      <div class="cal-month-lbl" id="calMonthLbl"></div>
+      <button class="cal-nav-btn" onclick="calNext()">›</button>
+    </div>
+    <div class="cal-wds">
+      <div class="cal-wd">Dom</div><div class="cal-wd">Seg</div><div class="cal-wd">Ter</div>
+      <div class="cal-wd">Qua</div><div class="cal-wd">Qui</div><div class="cal-wd">Sex</div><div class="cal-wd">Sáb</div>
+    </div>
+    <div class="cal-days" id="calDays"></div>
+    <div class="cal-legend"><div class="cal-legend-dot"></div><span>Dia com registro</span></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="wrap">
+  <!-- DATE BAR -->
+  <div class="datebar">
+    <div class="datebar-inner">
+      <div class="datebar-left">
+        <div class="datebar-label">Dia selecionado</div>
+        <div class="date-trigger" onclick="openCal()">
+          <span class="date-trigger-icon">📅</span>
+          <span class="date-trigger-text" id="dateTriggerText">Escolha o dia</span>
+          <span style="color:rgba(201,168,76,0.6);font-size:12px;">▼</span>
+        </div>
+      </div>
+      <div class="datebar-stats">
+        <div class="dstat"><div class="dstat-val" id="dstatEnt" style="color:var(--green-bright)">R$0</div><div class="dstat-lbl" style="color:rgba(228,201,126,0.6)">ganhos</div></div>
+        <div class="dstat"><div class="dstat-val" id="dstatGst" style="color:var(--red-bright)">R$0</div><div class="dstat-lbl" style="color:rgba(228,201,126,0.6)">gastos</div></div>
+        <div class="dstat"><div class="dstat-val" id="dstatSld" style="color:var(--gold-light)">R$0</div><div class="dstat-lbl" style="color:rgba(228,201,126,0.6)">saldo</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY PANEL -->
+  <div class="day-panel" id="dayPanel">
+    <div class="empty-day" id="emptyDay">📅 Toque em <strong>Escolha o dia</strong> acima para começar a registrar</div>
+
+    <!-- conteúdo gerado por JS -->
+    <div id="dayContent" style="display:none">
+      <div class="day-panel-header">
+        <div><div class="day-panel-title" id="dpTitle">—</div><div class="day-panel-sub">registro diário</div></div>
+        <div class="day-panel-chips">
+          <div class="day-chip green" id="dpEnt">+ R$ 0</div>
+          <div class="day-chip red" id="dpGst">- R$ 0</div>
+          <div class="day-chip gold" id="dpSld">= R$ 0</div>
+        </div>
+      </div>
+
+      <!-- GANHOS -->
+      <div class="input-card open" id="card-ganhos">
+        <div class="ic-header" onclick="toggleCard('card-ganhos')">
+          <div class="ic-header-left"><span class="ic-icon">💰</span><div><div class="ic-lbl">receita</div><div class="ic-title">Ganhos do Dia</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span class="ic-total g" id="tot-ganhos">R$ 0</span><div class="ic-arrow">▼</div></div>
+        </div>
+        <div class="ic-body"><div class="ic-content" id="list-ganhos"></div></div>
+      </div>
+
+      <!-- GUARDADO -->
+      <div class="input-card" id="card-guardado">
+        <div class="ic-header" onclick="toggleCard('card-guardado')">
+          <div class="ic-header-left"><span class="ic-icon">🏦</span><div><div class="ic-lbl">reserva</div><div class="ic-title">Guardei Hoje</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span class="ic-total gold" id="tot-guardado">R$ 0</span><div class="ic-arrow">▼</div></div>
+        </div>
+        <div class="ic-body"><div class="ic-content" id="list-guardado"></div></div>
+      </div>
+
+      <!-- GASTOS -->
+      <div class="input-card open" id="card-gastos">
+        <div class="ic-header" onclick="toggleCard('card-gastos')">
+          <div class="ic-header-left"><span class="ic-icon">📋</span><div><div class="ic-lbl">despesas</div><div class="ic-title">Gastos do Dia</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span class="ic-total r" id="tot-gastos">R$ 0</span><div class="ic-arrow">▼</div></div>
+        </div>
+        <div class="ic-body"><div class="ic-content" id="list-gastos"></div></div>
+      </div>
+
+      <!-- OBS -->
+      <div class="day-obs-card">
+        <span class="obs-lbl">observações do dia</span>
+        <textarea class="obs-ta" id="dayObs" placeholder="Anote algo sobre este dia..."></textarea>
+      </div>
+
+      <!-- SAVE -->
+      <div class="save-day-wrap">
+        <button class="save-day-btn" onclick="saveDay()">✦ &nbsp; Salvar este dia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMO -->
+  <div class="resumo-wrap">
+    <div class="resumo-inner">
+      <div class="sec-title reveal">Resumo & <em>Metas</em></div>
+      <div class="gold-dots reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+      <!-- META CONFIG -->
+      <div class="meta-config reveal">
+        <div class="mc-top">
+          <div><div class="mc-label">objetivo mensal</div><div class="mc-title">Meta de Guardar</div></div>
+          <div class="mc-inp-wrap">
+            <span class="mc-curr">R$</span>
+            <input type="number" class="mc-inp" id="metaInp" placeholder="0,00" min="0" oninput="saveMeta();renderResumo()">
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="rtabs reveal">
+        <button class="rtab active" onclick="setTab('semana')">Esta Semana</button>
+        <button class="rtab" onclick="setTab('mes')">Este Mês</button>
+        <button class="rtab" onclick="setTab('todos')">Histórico</button>
+      </div>
+
+      <!-- SUMMARY CARD -->
+      <div class="sum-card reveal" id="sumCard">
+        <div class="sum-head">
+          <div><div class="sum-head-title" id="sumTitle">Esta Semana</div><div class="sum-head-sub" id="sumPeriod"></div></div>
+          <span style="font-size:22px">📊</span>
+        </div>
+        <div class="sum-body">
+          <div class="sum-row"><span class="sum-row-lbl">Total de ganhos</span><span class="sum-row-val g" id="sumEnt">R$ 0,00</span></div>
+          <div class="sum-row"><span class="sum-row-lbl">Total de gastos</span><span class="sum-row-val r" id="sumGst">R$ 0,00</span></div>
+          <div class="sum-row"><span class="sum-row-lbl">Total guardado</span><span class="sum-row-val gold" id="sumGrd">R$ 0,00</span></div>
+          <div class="sum-div"></div>
+          <div class="sum-row"><span class="sum-row-lbl" style="color:white;font-style:normal;font-weight:600">Saldo do período</span><span class="sum-row-val w" id="sumSld">R$ 0,00</span></div>
+        </div>
+        <div class="sum-meta-bar-wrap">
+          <div class="sum-meta-labels"><span class="sum-meta-lbl">Guardado: <span id="sumGrdVal">R$ 0</span> de meta <span id="sumMetaVal">R$ 0</span></span><span class="sum-meta-pct" id="sumMetaPct">0%</span></div>
+          <div class="sum-meta-bar"><div class="sum-meta-fill" id="sumMetaFill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- BREAKDOWN -->
+      <div class="breakdown-card reveal" id="breakdownCard">
+        <div class="bk-head"><div class="bk-head-title">Registros do Período</div></div>
+        <div id="breakdownList"><div class="bk-empty">Nenhum registro neste período ainda 💛</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BANNER UNIVERSO DIGITAL -->
+<div class="universo-section">
+  <div class="universo-banner reveal">
+    <span class="universo-banner-star">✦</span>
+    <div class="universo-banner-title">Conheça todos os nossos <em>Produtos</em></div>
+    <div class="universo-banner-sub">Transforme sua vida com o Universo Digital</div>
+    <a href="https://linktr.ee/universo_digitalbyangela" target="_blank" class="universo-banner-btn">
+      <span class="universo-banner-btn-icon">✦</span>
+      Universo Digital
+    </a>
+  </div>
+</div>
+
+<footer style="line-height:2;">
+  <div><span>Tu Organiza</span> &nbsp;·&nbsp; por Angela Moraes – todos os direitos reservados</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  DADOS
+// ══════════════════════════════════════════
+const GANHOS_ITEMS = ['Salário','Freelance / Renda extra','Outros ganhos'];
+const GUARDADO_ITEMS = ['Guardei hoje'];
+const GASTOS_ITEMS = [
+  'Casa — aluguel/financiamento','Água','Luz','Internet',
+  'Carro — aluguel/financiamento','Combustível','Transporte — público/Uber',
+  'Vestuário','Delivery / comida','Mercado','Farmácia','Lazer','Outros'
+];
+
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MONTHS_SHORT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+const DATA_KEY = 'elaorg_data_v3';
+const META_KEY = 'elaorg_meta_v3';
+let allData = {}; // { 'YYYY-MM-DD': { ganhos:{}, guardado:{}, gastos:{}, obs:'' } }
+let metaVal = 0;
+let currentDateKey = null;
+let calYear, calMonth;
+let activeTab = 'semana';
+
+function loadAll() {
+  try { allData = JSON.parse(localStorage.getItem(DATA_KEY)) || {}; } catch(e) { allData = {}; }
+  try { metaVal = parseFloat(localStorage.getItem(META_KEY)) || 0; } catch(e) { metaVal = 0; }
+}
+function saveAll() { try { localStorage.setItem(DATA_KEY, JSON.stringify(allData)); } catch(e) {} }
+function saveMeta() { metaVal = parseFloat(document.getElementById('metaInp')?.value) || 0; try { localStorage.setItem(META_KEY, metaVal); } catch(e) {} }
+
+// ══════════════════════════════════════════
+//  FORMAT
+// ══════════════════════════════════════════
+function fmt(v) { const n = parseFloat(v)||0; return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtS(v) { const n = parseFloat(v)||0; return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0}); }
+function dateKey(y,m,d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function parseDK(dk) { const [y,m,d]=dk.split('-'); return {y:parseInt(y),m:parseInt(m)-1,d:parseInt(d)}; }
+function fmtDK(dk) { const {y,m,d}=parseDK(dk); return `${d} de ${MONTHS_SHORT[m]}. de ${y}`; }
+
+// ══════════════════════════════════════════
+//  CALENDAR POPUP
+// ══════════════════════════════════════════
+function openCal() {
+  const now = new Date();
+  if(calYear===undefined){ calYear=now.getFullYear(); calMonth=now.getMonth(); }
+  renderCalGrid();
+  document.getElementById('calOverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeCal() {
+  document.getElementById('calOverlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+function closeCalIfOverlay(e) { if(e.target===document.getElementById('calOverlay')) closeCal(); }
+function calPrev() { calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCalGrid(); }
+function calNext() { calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCalGrid(); }
+
+function renderCalGrid() {
+  document.getElementById('calMonthLbl').textContent = MONTHS[calMonth]+' '+calYear;
+  const firstDay = new Date(calYear,calMonth,1).getDay();
+  const daysInMonth = new Date(calYear,calMonth+1,0).getDate();
+  const now = new Date();
+  const grid = document.getElementById('calDays');
+  grid.innerHTML = '';
+  for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='cal-day empty';grid.appendChild(e);}
+  for(let d=1;d<=daysInMonth;d++){
+    const el=document.createElement('div'); el.className='cal-day'; el.textContent=d;
+    const k=dateKey(calYear,calMonth,d);
+    if(allData[k]) el.classList.add('has-data');
+    if(d===now.getDate()&&calMonth===now.getMonth()&&calYear===now.getFullYear()) el.classList.add('today');
+    if(currentDateKey===k) el.classList.add('selected');
+    el.onclick=()=>selectDay(calYear,calMonth,d);
+    grid.appendChild(el);
+  }
+}
+
+function selectDay(y,m,d) {
+  currentDateKey = dateKey(y,m,d);
+  closeCal();
+  const {d:dd,m:mm,y:yy}=parseDK(currentDateKey);
+  document.getElementById('dateTriggerText').textContent = `${dd} de ${MONTHS_SHORT[mm]}. de ${yy}`;
+  document.getElementById('emptyDay').style.display='none';
+  document.getElementById('dayContent').style.display='block';
+  document.getElementById('dpTitle').textContent = `${dd} de ${MONTHS[mm]} de ${yy}`;
+  buildDayInputs();
+  updateDayChips();
+  renderCalGrid();
+}
+
+// ══════════════════════════════════════════
+//  BUILD DAY INPUTS
+// ══════════════════════════════════════════
+function buildDayInputs() {
+  if(!currentDateKey) return;
+  const dayData = allData[currentDateKey] || {ganhos:{},guardado:{},gastos:{},obs:''};
+
+  buildList('list-ganhos', GANHOS_ITEMS, dayData.ganhos||{}, 'ganhos');
+  buildList('list-guardado', GUARDADO_ITEMS, dayData.guardado||{}, 'guardado');
+  buildList('list-gastos', GASTOS_ITEMS, dayData.gastos||{}, 'gastos');
+  document.getElementById('dayObs').value = dayData.obs||'';
+  document.getElementById('dayObs').oninput = () => { ensureDay(); allData[currentDateKey].obs = document.getElementById('dayObs').value; saveAll(); };
+}
+
+function buildList(containerId, labels, savedValues, section) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  labels.forEach(lbl => {
+    const row = document.createElement('div'); row.className='fi-row';
+    const l = document.createElement('span'); l.className='fi-lbl'; l.textContent=lbl;
+    const c = document.createElement('span'); c.className='fi-curr'; c.textContent='R$';
+    const inp = document.createElement('input'); inp.type='number'; inp.className='fi-inp';
+    inp.placeholder='0,00'; inp.min='0'; inp.step='0.01';
+    inp.value = savedValues[lbl]||'';
+    inp.addEventListener('input', () => {
+      ensureDay();
+      allData[currentDateKey][section][lbl] = inp.value;
+      saveAll(); updateDayTotals(); updateDayChips();
+    });
+    row.appendChild(l); row.appendChild(c); row.appendChild(inp);
+    el.appendChild(row);
+  });
+}
+
+function ensureDay() {
+  if(!allData[currentDateKey]) allData[currentDateKey]={ganhos:{},guardado:{},gastos:{},obs:''};
+  if(!allData[currentDateKey].ganhos) allData[currentDateKey].ganhos={};
+  if(!allData[currentDateKey].guardado) allData[currentDateKey].guardado={};
+  if(!allData[currentDateKey].gastos) allData[currentDateKey].gastos={};
+}
+
+function sumObj(obj) { return Object.values(obj||{}).reduce((s,v)=>s+(parseFloat(v)||0),0); }
+
+function updateDayTotals() {
+  if(!currentDateKey) return;
+  const d = allData[currentDateKey]||{};
+  const ent = sumObj(d.ganhos); const grd = sumObj(d.guardado); const gst = sumObj(d.gastos);
+  document.getElementById('tot-ganhos').textContent = fmtS(ent);
+  document.getElementById('tot-guardado').textContent = fmtS(grd);
+  document.getElementById('tot-gastos').textContent = fmtS(gst);
+}
+
+function updateDayChips() {
+  if(!currentDateKey) return;
+  const d = allData[currentDateKey]||{};
+  const ent=sumObj(d.ganhos), grd=sumObj(d.guardado), gst=sumObj(d.gastos);
+  const sld=ent-gst-grd;
+  document.getElementById('dpEnt').textContent=`+ ${fmtS(ent)}`;
+  document.getElementById('dpGst').textContent=`- ${fmtS(gst)}`;
+  document.getElementById('dpSld').textContent=`= ${fmtS(sld)}`;
+  // datebar
+  document.getElementById('dstatEnt').textContent=fmtS(ent);
+  document.getElementById('dstatGst').textContent=fmtS(gst);
+  document.getElementById('dstatSld').textContent=fmtS(sld);
+  document.getElementById('dstatSld').style.color=sld>=0?'var(--green-bright)':'var(--red-bright)';
+}
+
+function saveDay() {
+  if(!currentDateKey) return;
+  // Clean empty entries
+  const d = allData[currentDateKey];
+  if(d){
+    ['ganhos','guardado','gastos'].forEach(s=>{
+      Object.keys(d[s]||{}).forEach(k=>{ if(!d[s][k]||parseFloat(d[s][k])===0) delete d[s][k]; });
+    });
+    const hasAny = Object.keys(d.ganhos||{}).length||Object.keys(d.gastos||{}).length||Object.keys(d.guardado||{}).length||d.obs;
+    if(!hasAny) { delete allData[currentDateKey]; }
+  }
+  saveAll(); renderCalGrid(); renderResumo(); showToast('✦  Dia salvo com sucesso!');
+}
+
+// ══════════════════════════════════════════
+//  TOGGLE CARD
+// ══════════════════════════════════════════
+function toggleCard(id) { document.getElementById(id).classList.toggle('open'); }
+
+// ══════════════════════════════════════════
+//  TABS & RESUMO
+// ══════════════════════════════════════════
+function setTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.rtab').forEach((el,i)=>{
+    el.classList.toggle('active',['semana','mes','todos'][i]===tab);
+  });
+  renderResumo();
+}
+
+function getWeekRange() {
+  const now = new Date(); const day = now.getDay();
+  const start = new Date(now); start.setDate(now.getDate()-day); start.setHours(0,0,0,0);
+  const end = new Date(start); end.setDate(start.getDate()+6);
+  return {start,end};
+}
+
+function keysInRange(start,end) {
+  return Object.keys(allData).filter(k=>{
+    const {y,m,d}=parseDK(k); const dt=new Date(y,m,d);
+    return dt>=start && dt<=end;
+  }).sort();
+}
+
+function renderResumo() {
+  const now = new Date();
+  let keys=[], title='', period='';
+  if(activeTab==='semana'){
+    const {start,end}=getWeekRange();
+    keys=keysInRange(start,end);
+    title='Esta Semana'; period=`${start.getDate()} a ${end.getDate()} de ${MONTHS_SHORT[now.getMonth()]}.`;
+  } else if(activeTab==='mes'){
+    const y=now.getFullYear(), m=now.getMonth();
+    const start=new Date(y,m,1), end=new Date(y,m+1,0);
+    keys=keysInRange(start,end);
+    title=MONTHS[m]+' '+y; period='visão mensal completa';
+  } else {
+    keys=Object.keys(allData).sort();
+    title='Todo o Histórico'; period='todos os registros';
+  }
+  document.getElementById('sumTitle').textContent=title;
+  document.getElementById('sumPeriod').textContent=period;
+
+  let ent=0,gst=0,grd=0;
+  keys.forEach(k=>{ const d=allData[k]; ent+=sumObj(d.ganhos); gst+=sumObj(d.gastos); grd+=sumObj(d.guardado); });
+  const sld=ent-gst-grd;
+  document.getElementById('sumEnt').textContent=fmt(ent);
+  document.getElementById('sumGst').textContent=fmt(gst);
+  document.getElementById('sumGrd').textContent=fmt(grd);
+  document.getElementById('sumSld').textContent=fmt(sld);
+  document.getElementById('sumSld').style.color=sld>=0?'var(--green-bright)':'var(--red-bright)';
+  document.getElementById('sumGrdVal').textContent=fmtS(grd);
+  document.getElementById('sumMetaVal').textContent=fmtS(metaVal);
+  const pct=metaVal>0?Math.min(100,Math.round((grd/metaVal)*100)):0;
+  document.getElementById('sumMetaPct').textContent=pct+'%';
+  document.getElementById('sumMetaFill').style.width=pct+'%';
+
+  // breakdown list
+  const bl=document.getElementById('breakdownList');
+  if(!keys.length){bl.innerHTML='<div class="bk-empty">Nenhum registro neste período ainda 💛</div>';return;}
+  bl.innerHTML='';
+  [...keys].reverse().forEach(k=>{
+    const d=allData[k]; const e=sumObj(d.ganhos),g=sumObj(d.gastos),gr=sumObj(d.guardado);
+    const row=document.createElement('div'); row.className='bk-row';
+    row.innerHTML=`<div class="bk-date">${fmtDK(k)}</div><div class="bk-chips">${e>0?`<span class="bk-chip g">+${fmtS(e)}</span>`:''} ${g>0?`<span class="bk-chip r">-${fmtS(g)}</span>`:''} ${gr>0?`<span class="bk-chip gold">guardou ${fmtS(gr)}</span>`:''}</div>`;
+    row.onclick=()=>{ const {y,m,d:dd}=parseDK(k); calYear=y; calMonth=m; selectDay(y,m,dd); window.scrollTo({top:document.querySelector('.datebar').offsetTop-20,behavior:'smooth'}); };
+    bl.appendChild(row);
+  });
+}
+
+// ══════════════════════════════════════════
+//  SPARKLES
+// ══════════════════════════════════════════
+const cvs=document.getElementById('sparkle-canvas'),ctx=cvs.getContext('2d');let W,H,pts=[];
+function rsz(){W=cvs.width=window.innerWidth;H=cvs.height=window.innerHeight;}
+window.addEventListener('resize',rsz);rsz();
+const gcs=[[201,168,76],[228,201,126],[201,168,76],[255,255,255],[240,220,160]];
+function mp(fb){const c=gcs[Math.floor(Math.random()*gcs.length)];return{x:Math.random()*W,y:fb?H+60:Math.random()*H,sz:0.8+Math.random()*3,vy:0.2+Math.random()*0.85,vx:(Math.random()-.5)*.35,op:.06+Math.random()*.5,od:.003+Math.random()*.009,r:c[0],g:c[1],b:c[2],rot:Math.random()*Math.PI*2,rv:(Math.random()-.5)*.04};}
+for(let i=0;i<80;i++)pts.push(mp(false));
+function anim(){ctx.clearRect(0,0,W,H);pts.forEach((p,i)=>{p.y-=p.vy;p.x+=p.vx;p.op+=p.od;p.rot+=p.rv;if(p.op>.6||p.op<.04)p.od*=-1;if(p.y<-12)pts[i]=mp(true);if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;ctx.save();ctx.globalAlpha=p.op;ctx.fillStyle=`rgba(${p.r},${p.g},${p.b},${p.op})`;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz);ctx.restore();});requestAnimationFrame(anim);}anim();
+
+// SPLASH SPARKLES
+const sc=document.getElementById('splash-canvas'),sct=sc.getContext('2d');let sp=[];
+function iSpl(){sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;for(let i=0;i<70;i++){const p=mp(false);p.y=Math.random()*sc.height;sp.push(p);}aSpl();}
+function aSpl(){if(document.getElementById('splash')?.classList.contains('hidden'))return;sct.clearRect(0,0,sc.width,sc.height);sp.forEach((p,i)=>{p.y-=p.vy;p.x+=p.vx;p.op+=p.od;p.rot+=p.rv;if(p.op>.6||p.op<.04)p.od*=-1;if(p.y<-12){const c=gcs[Math.floor(Math.random()*gcs.length)];sp[i]={x:Math.random()*sc.width,y:sc.height+10,sz:.8+Math.random()*3,vy:.2+Math.random()*.85,vx:(Math.random()-.5)*.35,op:.1+Math.random()*.45,od:.004+Math.random()*.01,r:c[0],g:c[1],b:c[2],rot:Math.random()*Math.PI*2,rv:(Math.random()-.5)*.04};}sct.save();sct.globalAlpha=p.op;sct.fillStyle=`rgba(${p.r},${p.g},${p.b},${p.op})`;sct.translate(p.x,p.y);sct.rotate(p.rot);sct.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz);sct.restore();});requestAnimationFrame(aSpl);}
+
+// REVEAL
+function chkRev(){document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-40)el.classList.add('visible');});}
+window.addEventListener('scroll',chkRev,{passive:true});
+
+// TOAST
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+// PWA
+function injectPWA(){
+  const m={name:'Tu Organiza – Finanças',short_name:'Tu Organiza',description:'Seu controle financeiro por Angela Moraes',start_url:'./',display:'standalone',background_color:'#1a2744',theme_color:'#c9a84c',orientation:'portrait',icons:[{src:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KICA8cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQ4IiBmaWxsPSIjMWEyNzQ0Ii8+CiAgPHRleHQgeD0iOTYiIHk9IjgwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0icmdiYSgyMjgsMjAxLDEyNiwwLjg1KSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjUiIGZvbnQtd2VpZ2h0PSI3MDAiPlRVPC90ZXh0PgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzgiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjU0IiBmaWxsPSIjYzlhODRjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtd2VpZ2h0PSI3MDAiPkY8L3RleHQ+Cjwvc3ZnPg==",sizes:"192x192",type:"image/svg+xml"}]};
+  const b=new Blob([JSON.stringify(m)],{type:'application/json'});
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+window.addEventListener('load',()=>{
+  loadAll();
+  injectPWA();
+  iSpl();
+  if(metaVal>0 && document.getElementById('metaInp')) document.getElementById('metaInp').value=metaVal;
+  renderResumo();
+  // Abre automaticamente o dia atual
+  const _today = new Date();
+  selectDay(_today.getFullYear(), _today.getMonth(), _today.getDate());
+  setTimeout(chkRev,200);
+  setTimeout(()=>document.getElementById('splash').classList.add('hidden'),2800);
+});
+</script>
+</body>
+</html>
